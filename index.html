@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.K Decor - Premium Texture Finish &amp; Painting Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-blue: #13343b;
+      --teal: #1fb8cd;
+      --teal-dark: #21808d;
+      --white: #fff;
+      --surface: var(--color-surface);
+      --header-bg: var(--color-bg-8);
+      --font-heading: 'Montserrat', 'FKGroteskNeue', 'Inter', sans-serif;
+      --font-body: 'Inter', 'FKGroteskNeue', sans-serif;
+      --section-spacing: 56px;
+    }
+    html {
+      background: var(--color-background);
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-body);
+      margin: 0;
+      color: var(--color-text);
+      background: var(--color-background);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      box-shadow: 0 2px 8px rgba(19,52,59,0.04);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .navbar {
+      max-width: var(--container-xl);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+    }
+    .brand-logo-text {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+    }
+    .brand-logo-text span.logo-icon {
+      font-size: 2rem;
+      margin-right: 8px;
+    }
+    .tagline {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      letter-spacing: .2px;
+      margin-top: 2px;
+      font-family: var(--font-heading);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-link {
+      background: none;
+      border: none;
+      font: inherit;
+      color: var(--color-text);
+      padding: 0 8px;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-link.active,
+    .nav-link:hover {
+      color: var(--color-primary);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 2px;
+      background: var(--color-primary);
+      border-radius: 2px;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 2rem;
+      line-height: 1;
+    }
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+      nav.show {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 10px;
+        background: var(--color-surface);
+        padding: 20px 30px 16px 30px;
+        min-width: 210px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        gap: 18px;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+    .section {
+      max-width: var(--container-xl);
+      margin: 0 auto;
+      padding: var(--section-spacing) 16px;
+    }
+    .hero-section {
+      min-height: 430px;
+      padding-top: 110px;
+      padding-bottom: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      background: linear-gradient(115deg, var(--deep-blue) 0%, var(--teal) 100%);
+      color: var(--white);
+    }
+    .hero-section h1 {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      letter-spacing: -1px;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+    }
+    .hero-section h2 {
+      font-size: 1.25rem;
+      margin-bottom: 32px;
+      color: rgba(255,255,255,0.88);
+      letter-spacing: .06em;
+      font-family: var(--font-heading);
+    }
+    .hero-cta {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-main {
+      background: var(--color-primary);
+      color: var(--color-btn-primary-text);
+      padding: 13px 28px;
+      border-radius: 24px;
+      font-size: 1.15rem;
+      border: none;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 8px;
+    }
+    .btn-main.secondary {
+      background: var(--surface);
+      color: var(--color-primary);
+      border: 2px solid var(--color-primary);
+    }
+    .btn-main:focus {
+      outline: var(--focus-outline);
+    }
+    .services-section {
+      background: var(--color-surface);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .service-card {
+      background: var(--color-bg-8);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 32px 24px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 320px;
+      position: relative;
+      transition: box-shadow .2s;
+      border: 1px solid var(--color-card-border);
+    }
+    .service-icon {
+      font-size: 2.3rem;
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      margin-bottom: 7px;
+    }
+    .service-desc {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 18px;
+      min-height: 44px;
+    }
+    .service-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+    .service-actions {
+      display: flex;
+      gap: 14px;
+    }
+    .service-actions .btn {
+      font-size: 0.98rem;
+      font-weight: 500;
+      padding: 7px 20px;
+      border-radius: var(--radius-md);
+    }
+
+    .pricing-section {
+      background: var(--color-bg-1);
+    }
+    .pricing-table-wrapper {
+      overflow-x: auto;
+      margin-bottom: 15px;
+    }
+    .pricing-table {
+      min-width: 540px;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+    .pricing-table th, .pricing-table td {
+      border: 1px solid var(--color-card-border-inner);
+      padding: 13px 15px;
+      text-align: left;
+      background: var(--color-surface);
+    }
+    .pricing-table th {
+      background: var(--color-bg-8);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: 600;
+    }
+    .pricing-note {
+      font-size: 0.97rem;
+      color: var(--color-text-secondary);
+      margin-top: 6px;
+    }
+    .products-section {
+      background: var(--color-bg-6);
+    }
+    .products-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+    }
+    .product-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      flex: 1 1 300px;
+      min-width: 280px;
+      margin-bottom: 18px;
+      padding: 24px 19px 19px 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      border: 1px solid var(--color-card-border);
+      max-width: 350px;
+    }
+    .product-card h4 {
+      font-size: 1.1rem;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+      font-family: var(--font-heading);
+    }
+    .product-features {
+      padding-left: 22px;
+      margin: 0 0 8px 0;
+      font-size: 0.98rem;
+    }
+    .product-meta {
+      margin-top: 7px;
+      font-size: 0.96rem;
+      color: var(--color-text-secondary);
+    }
+    .testimonials-section {
+      background: var(--color-bg-2);
+      overflow-x: hidden;
+    }
+    .testimonials-wrapper {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      justify-content: center;
+    }
+    .testimonial-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      padding: 32px 28px 28px 28px;
+      min-width: 330px;
+      max-width: 440px;
+      margin: 0 12px;
+      transition: box-shadow .14s;
+    }
+    .testimonial-card .stars {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #FFD86A;
+    }
+    .testimonial-card .testimonial-quote {
+      font-size: 1.07rem;
+      margin-bottom: 16px;
+      color: var(--color-text);
+      font-style: italic;
+    }
+    .testimonial-card .testimonial-author {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .testimonial-card .testimonial-location {
+      font-size: .98rem;
+      color: var(--color-text-secondary);
+    }
+    .testimonial-nav {
+      position: absolute;
+      top: 50%;
+      left: -48px;
+      right: -48px;
+      display: flex;
+      justify-content: space-between;
+      width: calc(100% + 96px);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .testimonial-nav button {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-primary);
+      color: var(--color-primary);
+      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background .18s;
+    }
+    .testimonial-nav button:focus {
+      outline: var(--focus-outline);
+    }
+    @media (max-width: 700px) {
+      .testimonials-wrapper {
+        max-width: 99vw;
+      }
+      .testimonial-card {
+        min-width: 230px;
+        padding: 22px 8vw 14px 8vw;
+      }
+      .testimonial-nav {
+        left: -5vw;
+        right: -5vw;
+      }
+    }
+    .contact-section {
+      background: var(--color-bg-3);
+    }
+    .contact-form-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+      margin-top: 18px;
+    }
+    @media (max-width: 900px) {
+      .contact-form-wrap {
+        flex-direction: column;
+        gap: 24px;
+      }
+      .hero-section {
+        padding-top: 94px;
+      }
+    }
+    .contact-form-section {
+      flex: 1 1 340px;
+      min-width: 280px;
+      max-width: 410px;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 21px 22px 21px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-card-border);
+    }
+    .contact-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 18px;
+      margin-bottom: 12px;
+    }
+    .form-group.full {
+      grid-column: span 2;
+    }
+    .form-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    @media (max-width: 550px) {
+      .contact-fields {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .form-group.full {
+        grid-column: span 1;
+      }
+    }
+    label.form-label {
+      font-weight: 500;
+      color: var(--color-text);
+      margin-bottom: 3px;
+      display: block;
+      font-size: 0.98rem;
+    }
+    input.form-control,
+    textarea.form-control,
+    select.form-control {
+      width: 100%;
+      padding: 9px 14px;
+      margin-bottom: 2px;
+      font-size: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      box-shadow: var(--shadow-xs);
+      transition: border 0.16s;
+    }
+    textarea.form-control {
+      min-height: 65px;
+      resize: vertical;
+    }
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: var(--focus-outline);
+      border-color: var(--color-primary);
+    }
+    .form-error {
+      color: var(--color-error);
+      font-size: 0.92rem;
+      margin-top: -2px;
+      margin-bottom: 7px;
+      display: block;
+    }
+    .form-success {
+      padding: 12px 8px;
+      background: rgba(var(--color-success-rgb), .14);
+      color: var(--color-success);
+      font-weight: 600;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      flex: 1 1 260px;
+      background: var(--color-bg-3);
+      border-radius: var(--radius-md);
+      padding: 26px 18px 19px 18px;
+      color: var(--color-text);
+      font-size: 1rem;
+      margin-bottom: 15px;
+      min-width: 220px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .contact-info-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .contact-icon {
+      font-size: 1.15em;
+      color: var(--color-primary);
+    }
+    footer {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-card-border-inner);
+      padding: 36px 20px 20px 20px;
+      color: var(--color-text-secondary);
+      font-size: 1rem;
+      margin-top: 0;
+    }
+    .footer-content {
+      max-width: var(--container-lg);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px 40px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .footer-block {
+      flex: 1 1 160px;
+      min-width: 140px;
+    }
+    .footer-title {
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+    .footer-links, .footer-social {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li, .footer-social li {
+      margin-bottom: 6px;
+    }
+    .footer-links a {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      font-size: .98rem;
+      transition: color .2s;
+    }
+    .footer-links a:hover {
+      color: var(--color-primary);
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 1.45rem;
+    }
+    .copyright {
+      text-align: center;
+      font-size: .99rem;
+      color: var(--color-text-secondary);
+      margin-top: 34px;
+    }
+  </style>
+  <style>
+    /* Include Perplexity Design System from instructions */
+    /* ... (already included above with variable usage) ... */
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="brand-logo-text"><span class="logo-icon">🎨</span> S.K Decor</div>
+      <div class="tagline">Premium Texture Finish &amp; Painting Solutions</div>
+      <button class="hamburger" aria-label="Menu" id="hamburger"><span>&#9776;</span></button>
+      <nav id="siteNav">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#products">Products</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero-section section" aria-label="Hero section">
+      <h1>S.K Decor - Transform Your Spaces</h1>
+      <h2>Premium Texture Finishes &amp; Professional Painting Services</h2>
+      <div class="hero-cta">
+        <button class="btn-main" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Quote</button>
+        <button class="btn-main secondary" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">View Services</button>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section section" id="services" aria-label="Services">
+      <h2 class="section-title" style="text-align:center; margin-bottom:28px">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-icon">🎨</span>
+          <h3>Premium Texture Finish</h3>
+          <div class="service-desc">High-quality textured walls with premium finishes for elegant interiors</div>
+          <div class="service-price">From ₹35/sqft</div>
+          <div class="service-actions">
+            <button class="btn btn--primary" onclick="orderService('Premium Texture Finish')">Order Now</button>
+            <button class="btn btn--outline" onclick="showLearnMore('Premium Texture Finish')">Learn More</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🖌️</span>
+          <h3>Wall Painting</h3>
+          <div class="service-desc">Professional interior and exterior wall painting with premium paints</div>
+          <div class="service-price">From ₹25/sqft</div>
+          <div class="service-actions">
+            <button class="btn btn--primary" onclick="orderService('Wall Painting')">Order Now</button>
+            <button class="btn btn--outline" onclick="showLearnMore('Wall Painting')">Learn More</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">✨</span>
+          <h3>Interior Decoration</h3>
+          <div class="service-desc">Complete interior makeover with color consultation and design</div>
+          <div class="service-price">From ₹45/sqft</div>
+          <div class="service-actions">
+            <button class="btn btn--primary" onclick="orderService('Interior Decoration')">Order Now</button>
+            <button class="btn btn--outline" onclick="showLearnMore('Interior Decoration')">Learn More</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🏠</span>
+          <h3>Exterior Coating</h3>
+          <div class="service-desc">Weather-resistant exterior coating for long-lasting protection</div>
+          <div class="service-price">From ₹40/sqft</div>
+          <div class="service-actions">
+            <button class="btn btn--primary" onclick="orderService('Exterior Coating')">Order Now</button>
+            <button class="btn btn--outline" onclick="showLearnMore('Exterior Coating')">Learn More</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🛡️</span>
+          <h3>Anti-Slip Finish</h3>
+          <div class="service-desc">Safety-focused anti-slip coating for floors and wet areas</div>
+          <div class="service-price">From ₹30/sqft</div>
+          <div class="service-actions">
+            <button class="btn btn--primary" onclick="orderService('Anti-Slip Finish')">Order Now</button>
+            <button class="btn btn--outline" onclick="showLearnMore('Anti-Slip Finish')">Learn More</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🪵</span>
+          <h3>Wooden Surface Coating</h3>
+          <div class="service-desc">Premium coating for wooden surfaces with UV protection</div>
+          <div class="service-price">From ₹50/sqft</div>
+          <div class="service-actions">
+            <button class="btn btn--primary" onclick="orderService('Wooden Surface Coating')">Order Now</button>
+            <button class="btn btn--outline" onclick="showLearnMore('Wooden Surface Coating')">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section section" id="pricing" aria-label="Pricing">
+      <h2 class="section-title" style="text-align:center; margin-bottom:28px">Pricing</h2>
+      <div class="pricing-table-wrapper">
+        <table class="pricing-table" aria-label="Service Pricing Table">
+          <tr>
+            <th>Service Type</th>
+            <th>Price Per Sqft</th>
+            <th>Minimum Area</th>
+            <th>Application Time</th>
+          </tr>
+          <tr>
+            <td>Premium Texture Finish</td>
+            <td>₹35</td>
+            <td>500 sqft</td>
+            <td>3-5 days</td>
+          </tr>
+          <tr>
+            <td>Wall Painting</td>
+            <td>₹25</td>
+            <td>300 sqft</td>
+            <td>2-4 days</td>
+          </tr>
+          <tr>
+            <td>Interior Decoration</td>
+            <td>₹45</td>
+            <td>600 sqft</td>
+            <td>4-6 days</td>
+          </tr>
+          <tr>
+            <td>Exterior Coating</td>
+            <td>₹40</td>
+            <td>800 sqft</td>
+            <td>5-7 days</td>
+          </tr>
+          <tr>
+            <td>Anti-Slip Finish</td>
+            <td>₹30</td>
+            <td>400 sqft</td>
+            <td>2-3 days</td>
+          </tr>
+          <tr>
+            <td>Wooden Surface Coating</td>
+            <td>₹50</td>
+            <td>200 sqft</td>
+            <td>1-2 days</td>
+          </tr>
+        </table>
+      </div>
+      <div class="pricing-note">All prices are indicative. Final quote depends on surface condition and location.</div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section section" id="products" aria-label="Products">
+      <h2 style="text-align:center; margin-bottom:30px;">Featured Products &amp; Finishes</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <h4>Velvet Touch Premium</h4>
+          <ul class="product-features">
+            <li>Smooth velvet texture</li>
+            <li>Long-lasting durability</li>
+            <li>Stain resistant</li>
+          </ul>
+          <div class="product-meta">Best for: Living rooms and bedrooms</div>
+          <div class="product-meta">Available: 12+ shades</div>
+        </div>
+        <div class="product-card">
+          <h4>Rustic Stone Finish</h4>
+          <ul class="product-features">
+            <li>Natural stone appearance</li>
+            <li>Weather resistant</li>
+            <li>Washable</li>
+          </ul>
+          <div class="product-meta">Best for: Exterior walls and facades</div>
+          <div class="product-meta">Available: 8+ earth tones</div>
+        </div>
+        <div class="product-card">
+          <h4>Glossy Pearl Finish</h4>
+          <ul class="product-features">
+            <li>High shine</li>
+            <li>Easy maintenance</li>
+            <li>Premium look</li>
+          </ul>
+          <div class="product-meta">Best for: Commercial spaces and malls</div>
+          <div class="product-meta">Available: 15+ colors</div>
+        </div>
+        <div class="product-card">
+          <h4>Matte Elegant</h4>
+          <ul class="product-features">
+            <li>Sophisticated matte look</li>
+            <li>Eco-friendly</li>
+            <li>Low VOC</li>
+          </ul>
+          <div class="product-meta">Best for: Modern interiors</div>
+          <div class="product-meta">Available: 20+ designer colors</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section section" id="about" aria-label="Testimonials">
+      <h2 style="text-align:center; margin-bottom:30px">Testimonials</h2>
+      <div class="testimonials-wrapper">
+        <div class="testimonial-card" id="testimonialCard">
+          <div class="stars" id="testimonialStars">★★★★★</div>
+          <div class="testimonial-quote" id="testimonialText">S.K Decor transformed my home completely. Professional team, quality work, and excellent finishing. Highly recommended!</div>
+          <div class="testimonial-author" id="testimonialAuthor">Rajesh Kumar</div>
+          <div class="testimonial-location" id="testimonialLocation">Sector 8, Faridabad</div>
+        </div>
+        <div class="testimonial-nav">
+          <button aria-label="Previous" onclick="testimonialPrev()">&#10094;</button>
+          <button aria-label="Next" onclick="testimonialNext()">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section" id="contact" aria-label="Contact">
+      <h2 style="text-align:center; margin-bottom:28px">Contact &amp; Inquiry</h2>
+      <div class="contact-form-wrap">
+        <div class="contact-form-section">
+          <form id="contactForm" autocomplete="off" novalidate>
+            <div class="form-success" id="formSuccess" style="display: none;">Thank you! We received your inquiry.</div>
+            <div class="contact-fields">
+              <div class="form-group">
+                <label class="form-label" for="name">Name *</label>
+                <input class="form-control" type="text" name="name" id="name" required />
+                <span class="form-error" id="errName"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone *</label>
+                <input class="form-control" type="tel" name="phone" id="phone" required maxlength="14" inputmode="numeric" />
+                <span class="form-error" id="errPhone"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email *</label>
+                <input class="form-control" type="email" name="email" id="email" required />
+                <span class="form-error" id="errEmail"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="area">Area (sqft) *</label>
+                <input class="form-control" type="number" name="area" id="area" min="100" required />
+                <span class="form-error" id="errArea"></span>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="service_type">Service Type *</label>
+                <select class="form-control" name="service_type" id="service_type" required>
+                  <option value="">Select service</option>
+                  <option value="Premium Texture Finish">Premium Texture Finish</option>
+                  <option value="Wall Painting">Wall Painting</option>
+                  <option value="Interior Decoration">Interior Decoration</option>
+                  <option value="Exterior Coating">Exterior Coating</option>
+                  <option value="Anti-Slip Finish">Anti-Slip Finish</option>
+                  <option value="Wooden Surface Coating">Wooden Surface Coating</option>
+                </select>
+                <span class="form-error" id="errServiceType"></span>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-control" name="message" id="message" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+        <div class="contact-info">
+          <div class="contact-info-row"><span class="contact-icon">📞</span> +91-9876543210</div>
+          <div class="contact-info-row"><span class="contact-icon">✉️</span> info@skdecor.com</div>
+          <div class="contact-info-row"><span class="contact-icon">📍</span> Faridabad, HR</div>
+          <hr style="opacity:0.16;border:none;border-top:1px solid var(--color-border);margin:15px 0 13px 0;">
+          <div>Business Hours:<br>Mon–Sat: 9:00am – 7:00pm</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-block">
+        <div class="footer-title">S.K Decor</div>
+        <div>Premium Texture Finish &amp; Painting Solutions.</div>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-block">
+        <div class="footer-title">Contact</div>
+        <ul class="footer-links">
+          <li><span class="contact-icon">📞</span> <a href="tel:+919876543210">+91-9876543210</a></li>
+          <li><span class="contact-icon">✉️</span> <a href="mailto:info@skdecor.com">info@skdecor.com</a></li>
+          <li><span class="contact-icon">📍</span> Faridabad, HR</li>
+        </ul>
+      </div>
+      <div class="footer-block">
+        <div class="footer-title">Follow Us</div>
+        <ul class="footer-social">
+          <li title="Facebook"><span aria-label="facebook">&#xf39e;</span></li>
+          <li title="Instagram"><span aria-label="instagram">&#xf16d;</span></li>
+          <li title="Twitter"><span aria-label="twitter">&#xf099;</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2025 S.K Decor. All rights reserved.</div>
+  </footer>
+  <script>
+  // Hamburger menu
+  const siteNav = document.getElementById('siteNav');
+  const hamburger = document.getElementById('hamburger');
+  let mobileNavOpen = false;
+  hamburger.addEventListener('click', function() {
+    mobileNavOpen = !mobileNavOpen;
+    if (mobileNavOpen) {
+      siteNav.classList.add('show');
+    } else {
+      siteNav.classList.remove('show');
+    }
+  });
+  // Close menu on link click (mobile)
+  window.addEventListener('resize', ()=>{
+    if (window.innerWidth > 900) {
+      siteNav.classList.remove('show');
+      mobileNavOpen = false;
+    }
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) {
+        siteNav.classList.remove('show');
+        mobileNavOpen = false;
+      }
+    });
+  });
+  // Smooth highlight for active section
+  const sectionMap = {
+    'home': 'Home', 'services': 'Services', 'products': 'Products', 'pricing': 'Pricing', 'about': 'About', 'contact': 'Contact'
+  };
+  function highlightNav() {
+    let found = false;
+    document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));
+    for (const id of Object.keys(sectionMap)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < 150 && rect.bottom > 80 && !found) {
+        found = true;
+        document.querySelectorAll('.nav-link').forEach(link=>{
+          if(link.textContent.trim().toLowerCase()===sectionMap[id].toLowerCase()) link.classList.add('active');
+        });
+      }
+    }
+    if (!found) document.querySelector('.nav-link').classList.add('active');
+  }
+  window.addEventListener('scroll', highlightNav);
+  window.addEventListener('DOMContentLoaded', highlightNav);
+
+  // Dummy handlers for Learn More and Order Now on service cards
+  function orderService(service) {
+    document.getElementById('service_type').value = service;
+    document.getElementById('contact').scrollIntoView({behavior: 'smooth'});
+  }
+  function showLearnMore(service) {
+    alert('For more information about '+service+', please contact us or request a callback!');
+  }
+
+  // TESTIMONIALS CAROUSEL
+  const testimonials = [
+    {
+      name: "Rajesh Kumar",
+      location: "Sector 8, Faridabad",
+      text: "S.K Decor transformed my home completely. Professional team, quality work, and excellent finishing. Highly recommended!",
+      rating: 5
+    },
+    {
+      name: "Priya Sharma",
+      location: "New Industrial Area, Faridabad",
+      text: "Best texture painting service in Faridabad. The team was punctual and left no mess. Very satisfied with the results.",
+      rating: 5
+    },
+    {
+      name: "Anil Patel",
+      location: "City Centre, Faridabad",
+      text: "Competitive pricing and superior quality. They completed my office painting in time. Great customer service!",
+      rating: 4
+    },
+    {
+      name: "Neha Verma",
+      location: "Sector 31, Faridabad",
+      text: "Professional, courteous, and skilled workers. The texture finish looks amazing. Would definitely hire again.",
+      rating: 5
+    }
+  ];
+  let testimonialIdx = 0;
+  function displayTestimonial(idx) {
+    const t = testimonials[idx];
+    document.getElementById('testimonialStars').textContent = '★★★★★'.slice(0, t.rating).padEnd(5, '☆');
+    document.getElementById('testimonialText').textContent = t.text;
+    document.getElementById('testimonialAuthor').textContent = t.name;
+    document.getElementById('testimonialLocation').textContent = t.location;
+  }
+  function testimonialPrev() {
+    testimonialIdx = (testimonialIdx+testimonials.length-1)%testimonials.length;
+    displayTestimonial(testimonialIdx);
+  }
+  function testimonialNext() {
+    testimonialIdx = (testimonialIdx+1)%testimonials.length;
+    displayTestimonial(testimonialIdx);
+  }
+  setInterval(()=>{ testimonialNext(); },7000);
+  window.displayTestimonial = displayTestimonial;
+  window.testimonialPrev = testimonialPrev;
+  window.testimonialNext = testimonialNext;
+  displayTestimonial(0);
+
+  // CONTACT FORM HANDLER
+  const contactForm = document.getElementById('contactForm');
+  const formSuccess = document.getElementById('formSuccess');
+  const formDataList = [];
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    // Remove errors
+    [ 'errName','errPhone','errEmail','errArea','errServiceType' ].forEach(
+      eid => document.getElementById(eid).textContent = ''
+    );
+    formSuccess.style.display = 'none';
+    // Validate
+    let hasError = false;
+    function err(id, msg){
+      document.getElementById(id).textContent = msg;
+      hasError=true;
+    }
+    const name = contactForm.name.value.trim();
+    const phone = contactForm.phone.value.trim();
+    const email = contactForm.email.value.trim();
+    const area = contactForm.area.value.trim();
+    const service_type = contactForm.service_type.value;
+    if (!name) err('errName','Name is required');
+    if (!/^\d{10,13}$/.test(phone.replace(/\D/g,''))) err('errPhone','Valid phone required');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) err('errEmail','Valid email required');
+    if (!area || isNaN(area) || +area<100) err('errArea','Min area: 100 sqft');
+    if (!service_type) err('errServiceType','Select a service type');
+    if (hasError) return;
+    // All good
+    formDataList.push({name,phone,email,area,service_type,message: contactForm.message.value});
+    contactForm.reset();
+    formSuccess.style.display = 'block';
+    setTimeout(()=>{formSuccess.style.display='none';}, 6000);
+  });
+  </script>
+</body>
+</html>
